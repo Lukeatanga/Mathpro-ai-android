@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'MATHPRO_AI_4_Android_APK_Build_Project.zip'
+      - '.github/workflows/build-apk.yml'
 
 jobs:
   build:
@@ -34,9 +35,11 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK components
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
 
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
