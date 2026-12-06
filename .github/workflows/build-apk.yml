@@ -35,6 +35,10 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # Skip the action's default packages (it asks for the retired 'tools'
+          # package, which makes sdkmanager fail); the next step installs what we need.
+          packages: ''
 
       - name: Install Android SDK packages
         run: |
